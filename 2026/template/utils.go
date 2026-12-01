@@ -1,6 +1,7 @@
 package main
 
 import (
+	"sort"
 	"strconv"
 	"strings"
 )
@@ -10,7 +11,7 @@ type kv struct {
 	Val int
 }
 
-//func(i int, j int) bool { return allVals[i].Key < allVals[j].Key
+//func(i int, j int) bool { return allVals[i].Key < allVals[j].Key}
 
 func abs(x int) int {
 	if x > 0 {
@@ -32,4 +33,17 @@ func num_lines(s string) []int {
 	}
 	return res1
 
+}
+
+func argsort(t []int) []int {
+	tab := make([]kv, 0)
+	for i, v := range t {
+		tab = append(tab, kv{v, i})
+	}
+	sort.Slice(tab, func(i int, j int) bool { return tab[i].Key < tab[j].Key })
+	res := make([]int, 0)
+	for _, v := range tab {
+		res = append(res, v.Val)
+	}
+	return res
 }
