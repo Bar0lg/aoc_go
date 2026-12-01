@@ -5,6 +5,13 @@ import (
 	"strings"
 )
 
+type kv struct {
+	Key int
+	Val int
+}
+
+//func(i int, j int) bool { return allVals[i].Key < allVals[j].Key
+
 func abs(x int) int {
 	if x > 0 {
 		return x
